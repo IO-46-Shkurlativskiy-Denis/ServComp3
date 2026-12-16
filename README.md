@@ -35,8 +35,8 @@
 2. **Переконайтеся, що в проєкті є папка міграцій із шаблоном `migrations/script.py.mako` і згенерованою ревізією у `migrations/versions/`. Якщо міграцій у репозиторії ще немає, то їх можна згенерувати:**
    ```bash
    docker compose up -d --build
-docker compose exec web alembic revision --autogenerate -m "init"
-docker compose exec web alembic upgrade head
+   docker compose exec web alembic revision --autogenerate -m "init"
+   docker compose exec web alembic upgrade head
    ```
 
 3. **Перевірте, що таблиці створено в PostgreSQL:**
@@ -52,11 +52,11 @@ docker compose exec web alembic upgrade head
    ```
 
 5. **Зупинка сервісів:**
-   * Зупинити контейнери зі збереженням даних у `postgres_data`:
+   Зупинити контейнери зі збереженням даних у `postgres_data`:
      ```bash
      docker compose down
      ```
-   * Зупинити контейнери та повністю очистити базу даних (разом із volume):
+   Зупинити контейнери та повністю очистити базу даних (разом із volume):
      ```bash
      docker compose down -v
      ```
@@ -92,14 +92,14 @@ docker compose exec web alembic upgrade head
 
 - `GET /record` - фільтрація записів за query-параметрами:
 
-    - `GET /record?user_id=1` - фільтрація за користувачем;
+- `GET /record?user_id=1` - фільтрація за користувачем;
 
-    - `GET /record?category_id=1` - фільтрація за категорією;
+- `GET /record?category_id=1` - фільтрація за категорією;
 
-    - `GET /record?user_id=1&category_id=1` - комбінована фільтрація;
+- `GET /record?user_id=1&category_id=1` - комбінована фільтрація;
 
-    - Запит без жодного параметра повертає `400 Bad Request` з JSON-повідомленням про помилку.
-    - 
+- Запит без жодного параметра повертає `400 Bad Request` з JSON-повідомленням про помилку.
+ 
 ## Тестування в Bruno
 
 1. Відкрийте **Bruno**. 
