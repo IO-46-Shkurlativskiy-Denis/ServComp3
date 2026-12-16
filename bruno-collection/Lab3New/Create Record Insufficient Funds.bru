@@ -1,0 +1,27 @@
+meta {
+  name: Create Record Insufficient Funds
+  type: http
+  seq: 9
+}
+
+post {
+  url: http://127.0.0.1:8081/record
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "user_id": {{user2_id}},
+    "category_id": {{global_cat_id}},
+    "amount": 999999.00
+  }
+}
+
+tests {
+  test("Returns 400 insufficient_funds when balance is too low", function() {
+    expect(res.getStatus()).to.equal(400);
+    const body = res.getBody();
+    expect(body.error).to.equal("insufficient_funds");
+  });
+}

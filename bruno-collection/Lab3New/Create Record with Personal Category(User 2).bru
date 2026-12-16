@@ -1,0 +1,27 @@
+meta {
+  name: Create Record with Personal Category(User 2)
+  type: http
+  seq: 8
+}
+
+post {
+  url: http://127.0.0.1:8081/record
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "user_id": {{user2_id}},
+    "category_id": {{personal_cat_id}},
+    "amount": 50.00
+  }
+}
+
+tests {
+  test("Rejects using another user's personal category with 403", function() {
+    expect(res.getStatus()).to.equal(403);
+    const body = res.getBody();
+    expect(body.error).to.equal("forbidden");
+  });
+}

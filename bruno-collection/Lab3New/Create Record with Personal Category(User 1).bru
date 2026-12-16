@@ -1,0 +1,31 @@
+meta {
+  name: Create Record with Personal Category(User 1)
+  type: http
+  seq: 7
+}
+
+post {
+  url: http://127.0.0.1:8081/record
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "user_id": {{user1_id}},
+    "category_id": {{personal_cat_id}},
+    "amount": 150.25
+  }
+}
+
+tests {
+  test("Creates record and deducts amount from user 1 balance", function() {
+    expect(res.getStatus()).to.equal(201);
+    const body = res.getBody();
+    expect(body.record).to.be.an("object");
+    expect(body.record.user_id).to.equal(Number(bru.getVar("user1_id")));
+    expect(body.record.category_id).to.equal(Number(bru.getVar("personal_cat_id")));
+    expect(body.record.amount).to.equal(150.25);
+    expect(body.remaining_balance).to.equal(849.75);
+  });
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Create Global Category
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://127.0.0.1:8081/category
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Транспорт (Глобальна)",
+    "user_id": null
+  }
+}
+
+tests {
+  test("Creates global category with user_id = null", function() {
+    expect(res.getStatus()).to.equal(201);
+    const body = res.getBody();
+    expect(body.id).to.be.a("number");
+    expect(body.user_id).to.be.null;
+    bru.setVar("global_cat_id", body.id);
+  });
+}

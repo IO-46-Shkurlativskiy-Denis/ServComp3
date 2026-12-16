@@ -1,0 +1,30 @@
+meta {
+  name: Get Categories User 1
+  type: http
+  seq: 5
+}
+
+get {
+  url: http://127.0.0.1:8081/category?user_id={{user1_id}}
+  body: none
+  auth: none
+}
+
+params:query {
+  user_id: {{user1_id}}
+}
+
+tests {
+  test("User 1 sees both global and own personal category", function() {
+    expect(res.getStatus()).to.equal(200);
+    const list = res.getBody();
+    expect(list).to.be.an("array");
+
+    const globalId = Number(bru.getVar("global_cat_id"));
+    const personalId = Number(bru.getVar("personal_cat_id"));
+    const ids = list.map(c => c.id);
+
+    expect(ids).to.include(globalId);
+    expect(ids).to.include(personalId);
+  });
+}

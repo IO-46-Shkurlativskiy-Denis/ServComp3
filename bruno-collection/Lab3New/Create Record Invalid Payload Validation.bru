@@ -1,0 +1,27 @@
+meta {
+  name: Create Record Invalid Payload Validation
+  type: http
+  seq: 10
+}
+
+post {
+  url: http://127.0.0.1:8081/record
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "user_id": {{user1_id}},
+    "category_id": {{global_cat_id}},
+    "amount": -10
+  }
+}
+
+tests {
+  test("Rejects negative amount with 400 validation_error", function() {
+    expect(res.getStatus()).to.equal(400);
+    const body = res.getBody();
+    expect(body.error).to.equal("validation_error");
+  });
+}

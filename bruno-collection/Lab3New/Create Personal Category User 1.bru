@@ -1,0 +1,28 @@
+meta {
+  name: Create Personal Category User 1
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://127.0.0.1:8081/category
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Фріланс-витрати (Персональна)",
+    "user_id": {{user1_id}}
+  }
+}
+
+tests {
+  test("Creates personal category owned by user 1", function() {
+    expect(res.getStatus()).to.equal(201);
+    const body = res.getBody();
+    expect(body.id).to.be.a("number");
+    expect(body.user_id).to.equal(Number(bru.getVar("user1_id")));
+    bru.setVar("personal_cat_id", body.id);
+  });
+}
